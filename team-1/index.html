@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team 1 Brief — University Management System</title>
+<meta name="claude:search" content="Client engagement brief for Team 1 of a one-day AI engineering workshop. Covers Northstar Institute of Technology's student portal, mockup screenshots of the existing attendance and marks screens, the requested Academic Progress Monitoring enhancement, functional requirements, user stories, acceptance criteria and delivery expectations. Resembles a software consulting statement of work handed to a student team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#1d4e8f; --accent-soft:#e8eff8; --accent-strong:#123865;
+    --ink:#1b2430; --ink-soft:#54616f; --paper:#fbfaf7; --panel:#ffffff;
+    --line:#dfe3e8; --good:#1f7a4d; --warn:#b5781a; --crit:#b23b3b;
+    --display:'Fraunces',serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+    /* layout: single scrolling column, max-width 880px, banded sections */
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#e9ecf1; --ink-soft:#aab2bd; --paper:#14181f; --panel:#1b212b;
+      --line:#2b333f; --accent:#6fa3e8; --accent-soft:#1b2a40; --accent-strong:#9cc0f1;
+      --good:#4cbf8a; --warn:#d99a3d; --crit:#e07070;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#e9ecf1; --ink-soft:#aab2bd; --paper:#14181f; --panel:#1b212b;
+    --line:#2b333f; --accent:#6fa3e8; --accent-soft:#1b2a40; --accent-strong:#9cc0f1;
+    --good:#4cbf8a; --warn:#d99a3d; --crit:#e07070; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 80px;}
+  header.hero{background:linear-gradient(160deg,var(--accent-strong),var(--accent));color:#fff;padding:44px 20px 38px;}
+  header.hero .inner{max-width:880px;margin:0 auto;}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;}
+  h1{font-family:var(--display);font-size:clamp(28px,4vw,40px);font-weight:700;margin:.3em 0 .15em;text-wrap:balance;}
+  .client-line{font-size:17px;font-weight:500;opacity:.95;}
+  .tagline{font-style:italic;font-family:var(--display);font-size:16px;opacity:.9;margin-top:6px;}
+  section{padding:38px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  h2{font-family:var(--display);font-size:24px;font-weight:600;margin:0 0 14px;color:var(--accent-strong);}
+  h3{font-family:var(--body);font-size:15px;font-weight:700;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);}
+  p{margin:0 0 12px;max-width:68ch;}
+  ul,ol{margin:0 0 12px;padding-left:1.3em;}
+  li{margin-bottom:6px;max-width:64ch;}
+  .lede{font-size:17px;color:var(--ink-soft);}
+  .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+  .badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;font-size:13px;font-family:var(--mono);}
+
+  /* mockup screenshots */
+  .screen{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden;margin:16px 0 8px;}
+  .screen-chrome{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--accent-soft);}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--line);}
+  .screen-title{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-left:6px;}
+  .screen-body{padding:18px;}
+  figcaption{font-size:13px;color:var(--ink-soft);margin:6px 0 24px;font-style:italic;}
+  .sms-nav{display:flex;gap:18px;font-size:13px;font-weight:600;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;}
+  .sms-nav span.active{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:10px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);}
+  th{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;color:var(--ink-soft);letter-spacing:.03em;}
+  .pct-low{color:var(--crit);font-weight:700;}
+  .pct-ok{color:var(--good);font-weight:700;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-family:var(--mono);}
+  .pill.crit{background:rgba(178,59,59,.12);color:var(--crit);}
+  .pill.good{background:rgba(31,122,77,.12);color:var(--good);}
+  .pill.warn{background:rgba(181,120,26,.12);color:var(--warn);}
+  .search-bar{display:flex;gap:8px;margin-bottom:16px;}
+  .search-bar input{flex:1;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-family:var(--body);font-size:13.5px;background:var(--paper);color:var(--ink);}
+  .search-bar button{border:none;background:var(--accent);color:#fff;border-radius:6px;padding:8px 16px;font-size:13.5px;font-weight:600;}
+  .scroll-x{overflow-x:auto;}
+
+  .req-list{list-style:none;padding:0;margin:0;}
+  .req-list li{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--panel);}
+  .req-list .num{font-family:var(--mono);color:#fff;background:var(--accent);min-width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12.5px;flex-shrink:0;}
+  .story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+  .story-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px;font-size:14px;}
+  .story-card b{color:var(--accent-strong);}
+  .ac-list{list-style:none;padding:0;}
+  .ac-list li{padding-left:28px;position:relative;margin-bottom:10px;}
+  .ac-list li::before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:700;}
+  .callout{background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0;}
+  .callout h4{margin:0 0 8px;font-family:var(--body);font-size:14px;font-weight:700;color:var(--accent-strong);}
+  .callout p:last-child{margin-bottom:0;}
+  .outscope{background:rgba(178,59,59,.06);border:1px dashed var(--crit);border-radius:10px;padding:14px 16px;font-size:14px;}
+  .ai-tip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;font-size:14px;}
+  .ai-tip .lbl{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--accent);letter-spacing:.04em;display:block;margin-bottom:4px;}
+  footer{padding:30px 0 10px;font-size:12.5px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <div class="eyebrow">From Coding to AI Engineering — Client Engagement Brief · Team 1 of 5</div>
+    <h1>University Management System</h1>
+    <div class="client-line">Client: Northstar Institute of Technology</div>
+    <div class="tagline">Enhancing the student portal with academic progress monitoring</div>
+    <div class="badge-row">
+      <span class="badge">Faculty-facing feature</span>
+      <span class="badge">AI-assisted summary</span>
+      <span class="badge">Human stays in control</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <h2>1. Client background</h2>
+  <p class="lede">Northstar Institute of Technology is a multi-department engineering college. It already runs a web-based <b>Student Management System (SMS)</b> that holds student profiles, course registrations, subject details, attendance records and internal assessment marks.</p>
+  <p>Students use the portal to check their own academic information. Faculty members log in to update attendance and marks after each class or test. The system is fine for day-to-day administration — the problem is what happens <i>after</i> the data is entered: nobody has an easy way to look at a student's full picture at once.</p>
+</section>
+
+<section>
+  <h2>2. The existing application</h2>
+  <p>Today the SMS gives faculty three separate screens. Getting a feel for a single student's situation means opening each one in turn and holding the numbers in your head.</p>
+
+  <h3>Screen A — Student Search</h3>
+  <figure class="screen">
+    <div class="screen-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="screen-title">sms.northstar.edu / students</span></div>
+    <div class="screen-body">
+      <div class="sms-nav"><span class="active">Student Search</span><span>Attendance</span><span>Internal Marks</span><span>Reports</span></div>
+      <div class="search-bar"><input placeholder="Search by name or roll number…" value="Roll No. CSE21B034"><button>Search</button></div>
+      <table>
+        <tr><th>Roll No.</th><th>Name</th><th>Dept.</th><th>Semester</th><th></th></tr>
+        <tr><td>CSE21B034</td><td>Ananya Rao</td><td>CSE</td><td>5</td><td style="text-align:right"><span class="pill good">View profile →</span></td></tr>
+      </table>
+    </div>
+  </figure>
+  <figcaption>Figure 1 — Faculty can find a student, but the search result only links onward; it shows no attendance or marks summary here.</figcaption>
+
+  <h3>Screen B — Subject-wise Attendance</h3>
+  <figure class="screen">
+    <div class="screen-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="screen-title">sms.northstar.edu / students / CSE21B034 / attendance</span></div>
+    <div class="screen-body">
+      <div class="sms-nav"><span>Student Search</span><span class="active">Attendance</span><span>Internal Marks</span><span>Reports</span></div>
+      <table>
+        <tr><th>Subject</th><th>Classes Held</th><th>Attended</th><th>%</th></tr>
+        <tr><td>Data Structures</td><td>48</td><td>31</td><td class="pct-low">64.6%</td></tr>
+        <tr><td>Operating Systems</td><td>44</td><td>40</td><td class="pct-ok">90.9%</td></tr>
+        <tr><td>Computer Networks</td><td>46</td><td>33</td><td class="pct-low">71.7%</td></tr>
+        <tr><td>Database Systems</td><td>50</td><td>46</td><td class="pct-ok">92.0%</td></tr>
+      </table>
+    </div>
+  </figure>
+  <figcaption>Figure 2 — Raw attendance numbers by subject. No column flags which ones are a concern; the advisor has to do that arithmetic and judgement themselves.</figcaption>
+
+  <h3>Screen C — Internal Assessment Marks</h3>
+  <figure class="screen">
+    <div class="screen-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="screen-title">sms.northstar.edu / students / CSE21B034 / marks</span></div>
+    <div class="screen-body">
+      <div class="sms-nav"><span>Student Search</span><span>Attendance</span><span class="active">Internal Marks</span><span>Reports</span></div>
+      <table>
+        <tr><th>Subject</th><th>Test 1 (30)</th><th>Test 2 (30)</th><th>Assignment (20)</th><th>Total (80)</th></tr>
+        <tr><td>Data Structures</td><td>14</td><td>16</td><td>12</td><td>42</td></tr>
+        <tr><td>Operating Systems</td><td>24</td><td>26</td><td>18</td><td>68</td></tr>
+        <tr><td>Computer Networks</td><td>12</td><td>15</td><td>14</td><td>41</td></tr>
+        <tr><td>Database Systems</td><td>26</td><td>25</td><td>19</td><td>70</td></tr>
+      </table>
+    </div>
+  </figure>
+  <figcaption>Figure 3 — Marks live on a third screen entirely. Nothing here is shown next to the attendance figures, so a pattern like "low attendance and weak marks in the same subject" is invisible unless someone cross-references by hand.</figcaption>
+
+  <div class="callout">
+    <h4>What this means for your team</h4>
+    <p>These three screens, and the raw data behind them, are the "existing application." Your enhancement does not replace them — it adds a fourth view that pulls Screens B and C together for one student, does the percentage/threshold math for the advisor, and asks an AI model to turn the numbers into a short, readable summary.</p>
+  </div>
+</section>
+
+<section>
+  <h2>3. The business problem</h2>
+  <p>Faculty advisors currently discover attendance or performance problems late in the semester, because spotting a pattern means manually opening and comparing three screens per student, for every student in their advisee list. By the time a problem surfaces in exam results, there is no time left to intervene. The college wants faculty to be able to spot a student who needs support <i>early</i>, from a single glance.</p>
+</section>
+
+<section>
+  <h2>4. Client change request</h2>
+  <p>Build an <b>Academic Progress Monitoring</b> view: one screen per student that brings subject-wise attendance and internal marks together, visibly flags subjects below a configured attendance threshold (workshop default: <b>75%</b>), and adds a short AI-generated summary a faculty advisor can read in seconds before a mentoring conversation.</p>
+</section>
+
+<section>
+  <h2>5. Functional requirements</h2>
+  <ul class="req-list">
+    <li><span class="num">1</span><div>A faculty-facing view where the advisor searches for or selects a student and sees subject-wise attendance and internal assessment marks side by side.</div></li>
+    <li><span class="num">2</span><div>Attendance percentage calculated per subject from the supplied attendance records (classes held vs. attended) — shown working, not just a final figure.</div></li>
+    <li><span class="num">3</span><div>Subjects below the configured threshold (75%) are visibly highlighted — color, icon or label, something an advisor catches without reading every row.</div></li>
+    <li><span class="num">4</span><div>A short AI-assisted progress summary generated from the data actually on screen. It may point out low attendance or comparatively weak marks, but it must not invent facts not present in the records.</div></li>
+    <li><span class="num">5</span><div>The advisor reviews the information and decides what follow-up is appropriate — the application must never auto-penalize, auto-flag-to-HOD, or label a student on its own.</div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>6. Example user stories</h2>
+  <div class="story-grid">
+    <div class="story-card"><b>As a faculty advisor,</b> I want to view a student's attendance and internal marks together, so that I can understand their current academic position in one glance.</div>
+    <div class="story-card"><b>As a faculty advisor,</b> I want low-attendance subjects highlighted, so that I can identify students who may need timely support.</div>
+    <div class="story-card"><b>As a faculty advisor,</b> I want a concise summary of the available academic data, so that I can prepare for a mentoring conversation without re-deriving it myself.</div>
+  </div>
+</section>
+
+<section>
+  <h2>7. Acceptance criteria — how the client will judge the result</h2>
+  <ul class="ac-list">
+    <li>A faculty user can select a student and see the supplied attendance and marks data on one view.</li>
+    <li>Attendance percentages are calculated correctly from the supplied records.</li>
+    <li>Subjects below the configured threshold are visibly highlighted.</li>
+    <li>The AI summary is consistent with the data shown on screen; the advisor can read it before deciding anything.</li>
+    <li>The team can demonstrate at least one student with satisfactory progress and one student requiring attention.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>8. What you actually need to bring to the demo</h2>
+  <div class="callout">
+    <h4>Working code is not the mandate — satisfying the ask is</h4>
+    <p>You are judged against the acceptance criteria above, not against lines of code. A fully working app is one valid way to get there; it is not the only one. Equally acceptable:</p>
+    <ul>
+      <li>A <b>working or partially working prototype</b> (even hardcoded against the two sample students) that actually computes the percentages and shows the highlight.</li>
+      <li>A <b>clickable high-fidelity mockup</b> (Figma, plain HTML/CSS, or AI-generated UI) plus a worked-by-hand calculation sheet proving the attendance math and threshold logic are correct for the sample data.</li>
+      <li>A <b>design walkthrough</b> — architecture/data-flow diagram, screen sketches, and a written sample of the AI prompt and the summary it would produce — if your team ran out of time to wire it up.</li>
+    </ul>
+    <p>Whatever form it takes, you must be able to point at the acceptance criteria one by one and show how your solution meets each — including the one about the advisor staying in control.</p>
+  </div>
+</section>
+
+<section>
+  <h2>9. Suggested demonstration</h2>
+  <p>Select a sample student, show the subject-wise attendance and marks together, point out any low-attendance subjects, and generate an AI-assisted summary. Then do the same for a second student with satisfactory progress, so the client can see the view behaves correctly in both directions. Explain how this helps a faculty advisor decide whether a mentoring conversation is needed.</p>
+</section>
+
+<section>
+  <h2>10. Scope guidance — what NOT to build</h2>
+  <div class="outscope">
+    Focus on one faculty-facing progress view using the supplied student records. Do not attempt a complete college ERP, an attendance-capture system, a timetable module, an examination system, or a notification platform — none of that is in scope for today, and the client isn't asking for it.
+  </div>
+</section>
+
+<section>
+  <h2>11. AI engineering tips for this brief</h2>
+  <div class="ai-tip"><span class="lbl">Explaining the existing code</span>Ask the AI to read the sample SMS data model and explain, in plain language, how attendance and marks are currently stored — then check its explanation against the actual sample data before trusting it.</div>
+  <div class="ai-tip"><span class="lbl">Generating the summary, safely</span>Write the summary prompt so the model is only allowed to reference the numbers you pass it (e.g. "using only the attendance and marks data below, write a 3-sentence summary; do not mention anything not in this data"). Test it against a student with good numbers and one with bad numbers — if the tone or facts don't change appropriately, the prompt needs work.</div>
+  <div class="ai-tip"><span class="lbl">Verifying, not trusting</span>For every AI-generated summary you demo, manually check each sentence against the table on screen. If the model claims a percentage, a trend, or a comparison that isn't actually in the data, that's a bug you must fix or flag as a known limitation — don't present it uncaught.</div>
+</section>
+
+<footer>
+  From Coding to AI Engineering — Student Client Engagement Pack · Team 1 Brief · University Management System
+</footer>
+
+</div>
+</body>
+</html>

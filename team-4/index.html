@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team 4 Brief — Recruitment Management System</title>
+<meta name="claude:search" content="Client engagement brief for Team 4 of a one-day AI engineering workshop. Covers TalentBridge Consulting's applicant tracking system, mockup screenshots of the existing candidate profile and job description screens, the requested AI-assisted candidate-job matching enhancement, functional requirements, user stories, acceptance criteria and delivery expectations. Resembles a software consulting statement of work handed to a student team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#6b3fa0; --accent-soft:#f1e9f8; --accent-strong:#4a2873;
+    --ink:#201a28; --ink-soft:#655b70; --paper:#faf8fb; --panel:#ffffff;
+    --line:#e5dcee; --good:#1f7a4d; --warn:#b5781a; --crit:#b23b3b;
+    --display:'Fraunces',serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#ece7f2; --ink-soft:#bcaecb; --paper:#17121d; --panel:#201a29;
+      --line:#352a42; --accent:#a87adb; --accent-soft:#271c33; --accent-strong:#c6a3ec;
+      --good:#4cbf8a; --warn:#d99a3d; --crit:#e07070;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#ece7f2; --ink-soft:#bcaecb; --paper:#17121d; --panel:#201a29;
+    --line:#352a42; --accent:#a87adb; --accent-soft:#271c33; --accent-strong:#c6a3ec;
+    --good:#4cbf8a; --warn:#d99a3d; --crit:#e07070; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 80px;}
+  header.hero{background:linear-gradient(160deg,var(--accent-strong),var(--accent));color:#fff;padding:44px 20px 38px;}
+  header.hero .inner{max-width:880px;margin:0 auto;}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;}
+  h1{font-family:var(--display);font-size:clamp(28px,4vw,40px);font-weight:700;margin:.3em 0 .15em;text-wrap:balance;}
+  .client-line{font-size:17px;font-weight:500;opacity:.95;}
+  .tagline{font-style:italic;font-family:var(--display);font-size:16px;opacity:.9;margin-top:6px;}
+  section{padding:38px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  h2{font-family:var(--display);font-size:24px;font-weight:600;margin:0 0 14px;color:var(--accent-strong);}
+  h3{font-family:var(--body);font-size:15px;font-weight:700;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);}
+  p{margin:0 0 12px;max-width:68ch;}
+  ul,ol{margin:0 0 12px;padding-left:1.3em;}
+  li{margin-bottom:6px;max-width:64ch;}
+  .lede{font-size:17px;color:var(--ink-soft);}
+  .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+  .badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;font-size:13px;font-family:var(--mono);}
+
+  .screen{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden;margin:16px 0 8px;}
+  .screen-chrome{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--accent-soft);}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--line);}
+  .screen-title{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-left:6px;}
+  .screen-body{padding:18px;}
+  figcaption{font-size:13px;color:var(--ink-soft);margin:6px 0 24px;font-style:italic;}
+  .nav{display:flex;gap:18px;font-size:13px;font-weight:600;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;}
+  .nav span.active{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:10px;}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:560px){.split{grid-template-columns:1fr;}}
+  .panel-card{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--paper);font-size:13.5px;}
+  .panel-card h4{margin:0 0 8px;font-size:13px;color:var(--accent-strong);}
+  .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+  .tag{font-family:var(--mono);font-size:11.5px;background:var(--accent-soft);color:var(--accent-strong);padding:3px 9px;border-radius:999px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);}
+  th{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;color:var(--ink-soft);letter-spacing:.03em;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-family:var(--mono);}
+  .pill.crit{background:rgba(178,59,59,.12);color:var(--crit);}
+  .pill.good{background:rgba(31,122,77,.12);color:var(--good);}
+  .pill.warn{background:rgba(181,120,26,.12);color:var(--warn);}
+
+  .req-list{list-style:none;padding:0;margin:0;}
+  .req-list li{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--panel);}
+  .req-list .num{font-family:var(--mono);color:#fff;background:var(--accent);min-width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12.5px;flex-shrink:0;}
+  .story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+  .story-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px;font-size:14px;}
+  .story-card b{color:var(--accent-strong);}
+  .ac-list{list-style:none;padding:0;}
+  .ac-list li{padding-left:28px;position:relative;margin-bottom:10px;}
+  .ac-list li::before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:700;}
+  .callout{background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0;}
+  .callout h4{margin:0 0 8px;font-family:var(--body);font-size:14px;font-weight:700;color:var(--accent-strong);}
+  .callout p:last-child{margin-bottom:0;}
+  .outscope{background:rgba(178,59,59,.06);border:1px dashed var(--crit);border-radius:10px;padding:14px 16px;font-size:14px;}
+  .ai-tip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;font-size:14px;}
+  .ai-tip .lbl{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--accent);letter-spacing:.04em;display:block;margin-bottom:4px;}
+  footer{padding:30px 0 10px;font-size:12.5px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <div class="eyebrow">From Coding to AI Engineering — Client Engagement Brief · Team 4 of 5</div>
+    <h1>Recruitment Management System</h1>
+    <div class="client-line">Client: TalentBridge Consulting</div>
+    <div class="tagline">Helping recruiters compare candidate profiles with job requirements</div>
+    <div class="badge-row">
+      <span class="badge">Recruiter-facing feature</span>
+      <span class="badge">Decision support, not decisions</span>
+      <span class="badge">No auto-reject, ever</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <h2>1. Client background</h2>
+  <p class="lede">TalentBridge Consulting manages job openings and candidate applications for multiple clients, using an existing Applicant Tracking System (ATS) to hold job descriptions, candidate profiles, application status and interview notes.</p>
+  <p>For every opening, recruiters receive many resumes in different formats and styles. The same skill is often described with different words across resumes — "built REST APIs" vs. "designed backend services" — which makes manual matching slow and inconsistent.</p>
+</section>
+
+<section>
+  <h2>2. The existing application</h2>
+
+  <h3>Screen A — Job Opening & Candidate Profile (side by side, as the recruiter currently has to hold it in their head)</h3>
+  <figure class="screen">
+    <div class="screen-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="screen-title">ats.talentbridge.com / openings / BE-204</span></div>
+    <div class="screen-body">
+      <div class="nav"><span class="active">Job: Backend Engineer</span><span>Candidate: R. Iyer</span><span>Pipeline</span></div>
+      <div class="split">
+        <div class="panel-card">
+          <h4>JOB — Backend Engineer (BE-204)</h4>
+          Required skills:
+          <div class="tag-row"><span class="tag">Python</span><span class="tag">REST APIs</span><span class="tag">SQL</span><span class="tag">AWS</span><span class="tag">Unit Testing</span></div>
+        </div>
+        <div class="panel-card">
+          <h4>CANDIDATE — Rohan Iyer</h4>
+          Resume excerpt (as submitted): <i>"Built scalable backend services in Django, designed and shipped internal APIs, managed PostgreSQL schemas, deployed to EC2, wrote pytest suites."</i>
+        </div>
+      </div>
+    </div>
+  </figure>
+  <figcaption>Figure 1 — Both panels exist today, open in separate tabs. Nothing on the page tells the recruiter "Django ⟷ Python" or "EC2 ⟷ AWS" are the same thing — that translation happens entirely in the recruiter's head, every time.</figcaption>
+
+  <h3>Screen B — Application status (today)</h3>
+  <figure class="screen">
+    <div class="screen-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="screen-title">ats.talentbridge.com / candidates / R.Iyer</span></div>
+    <div class="screen-body">
+      <table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Status</td><td><span class="pill warn">Under Review</span></td></tr>
+        <tr><td>Applied for</td><td>Backend Engineer (BE-204)</td></tr>
+        <tr><td>Interview notes</td><td><i>— none yet —</i></td></tr>
+      </table>
+    </div>
+  </figure>
+  <figcaption>Figure 2 — The ATS tracks status and notes, but has no view that compares a candidate against a role's requirements before the interview stage.</figcaption>
+
+  <div class="callout">
+    <h4>What this means for your team</h4>
+    <p>You're adding a Candidate–Job Matching view that sits between Screens A and B: pick a candidate and a job, and get back matching skills, unclear/unevidenced skills, and a few suggested interview questions — framed as a prep sheet for the recruiter, never as a verdict.</p>
+  </div>
+</section>
+
+<section>
+  <h2>3. The business problem</h2>
+  <p>Job descriptions ask for skills in one vocabulary; resumes describe similar experience in another. Recruiters must manually identify matches, gaps and relevant experience, which makes initial review slow and inconsistent. TalentBridge wants an assistant that organizes the available information for a more informed review — explicitly not a system that makes hiring decisions or auto-rejects applicants.</p>
+</section>
+
+<section>
+  <h2>4. Client change request</h2>
+  <p>Add an AI-assisted Candidate–Job Matching view: compare a selected candidate profile with a selected job description, summarize matches and gaps, and suggest interview questions to help the recruiter validate the candidate's experience.</p>
+</section>
+
+<section>
+  <h2>5. Functional requirements</h2>
+  <ul class="req-list">
+    <li><span class="num">1</span><div>Let the recruiter select a candidate and a job opening from the supplied sample records.</div></li>
+    <li><span class="num">2</span><div>Compare the candidate's stated skills and experience with the job's required skills.</div></li>
+    <li><span class="num">3</span><div>Display matching skills, skills/requirements not clearly evidenced in the profile, and relevant experience examples where available.</div></li>
+    <li><span class="num">4</span><div>Generate a concise match summary and suggest a handful of role-related interview questions to validate the candidate's experience.</div></li>
+    <li><span class="num">5</span><div>Present everything as decision support only — no automatic pass/fail, no ranking as a final hiring decision, and no inference of personal characteristics irrelevant to the job.</div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>6. Example user stories</h2>
+  <div class="story-grid">
+    <div class="story-card"><b>As a recruiter,</b> I want to compare a candidate profile with a job description, so that I can prepare for an informed initial review.</div>
+    <div class="story-card"><b>As a recruiter,</b> I want to see which required skills are evidenced and which aren't clear in the resume, so that I know what to verify.</div>
+    <div class="story-card"><b>As a recruiter,</b> I want suggested interview questions based on the role requirements, so that I can explore relevant experience consistently across candidates.</div>
+  </div>
+</section>
+
+<section>
+  <h2>7. Acceptance criteria — how the client will judge the result</h2>
+  <ul class="ac-list">
+    <li>A recruiter can select a candidate and a job opening from the sample data.</li>
+    <li>The comparison identifies relevant matches and gaps using only information present in the supplied profile and job description.</li>
+    <li>The summary never claims a candidate has a skill or qualification not supported by the profile.</li>
+    <li>The system provides a small set of useful interview questions tied to the role requirements.</li>
+    <li>The recruiter remains responsible for evaluating the candidate; the AI output is clearly presented as an assistive summary, not a verdict.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>8. What you actually need to bring to the demo</h2>
+  <div class="callout">
+    <h4>Working code is not the mandate — satisfying the ask is</h4>
+    <p>You're judged against the acceptance criteria above, not lines of code. Acceptable forms of proof include:</p>
+    <ul>
+      <li>A <b>working comparison tool</b>, even a simple script, that takes a candidate profile and a job description and prints matches/gaps/questions.</li>
+      <li>A <b>worked example by hand</b>: one candidate against one job, with you manually showing which skills match, which are unclear, and three interview questions you'd derive — if the automation didn't come together in time.</li>
+      <li>A <b>mockup of the matching view</b> plus a written case where you deliberately show the AI being <i>wrong</i> or overclaiming, and how your design catches or corrects it.</li>
+    </ul>
+    <p>Whatever form it takes, be ready to show the client one case where the recruiter would need to double-check the AI's output — that's the acceptance criterion they care about most.</p>
+  </div>
+</section>
+
+<section>
+  <h2>9. Suggested demonstration</h2>
+  <p>Select a sample job opening and candidate. Generate the comparison, review the matching skills and unclear requirements, and show the suggested interview questions. Point out one example where the recruiter should verify the AI summary against the original candidate information.</p>
+</section>
+
+<section>
+  <h2>10. Scope guidance — what NOT to build</h2>
+  <div class="outscope">
+    Use the supplied resume text or candidate profile as-is. Do not build resume parsing for every file format, email ingestion, interview scheduling, video interviewing, automated candidate rejection, or a complete recruitment platform — none of that is in scope for today.
+  </div>
+</section>
+
+<section>
+  <h2>11. AI engineering tips for this brief</h2>
+  <div class="ai-tip"><span class="lbl">Normalizing vocabulary</span>Ask the AI to list synonyms/related terms for each required skill (e.g. "AWS" → EC2, S3, Lambda) before matching — this is the core trick that makes "Django" visibly match "Python backend" without hardcoding every possible resume phrase.</div>
+  <div class="ai-tip"><span class="lbl">Forcing it to show its work</span>Require the output to cite the exact resume phrase it used as evidence for each matched skill — if it can't point to text, that skill should land in "unclear," not "matched."</div>
+  <div class="ai-tip"><span class="lbl">Testing for bias and overreach</span>Deliberately check whether the model's summary or questions reference anything outside skills and experience (age, name-based assumptions, schooling prestige). If it does, tighten the prompt — this is a real client requirement, not a nice-to-have.</div>
+</section>
+
+<footer>
+  From Coding to AI Engineering — Student Client Engagement Pack · Team 4 Brief · Recruitment Management System
+</footer>
+
+</div>
+</body>
+</html>

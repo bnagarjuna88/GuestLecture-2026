@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team 5 Brief — Personal Finance Management</title>
+<meta name="claude:search" content="Client engagement brief for Team 5 of a one-day AI engineering workshop. Covers FinWise Digital's personal expense tracker, mockup screenshots of the existing transaction list, the requested Monthly Spending Insights enhancement, functional requirements, user stories, acceptance criteria and delivery expectations. Resembles a software consulting statement of work handed to a student team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#1f7a4d; --accent-soft:#e6f3ea; --accent-strong:#145535;
+    --ink:#182018; --ink-soft:#57635a; --paper:#f8faf8; --panel:#ffffff;
+    --line:#dde8de; --good:#1f7a4d; --warn:#b5781a; --crit:#b23b3b;
+    --display:'Fraunces',serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#e6f0e8; --ink-soft:#a6bcac; --paper:#0f1711; --panel:#18221a;
+      --line:#293a2e; --accent:#52c285; --accent-soft:#17301f; --accent-strong:#86dba9;
+      --good:#4cbf8a; --warn:#d99a3d; --crit:#e07070;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#e6f0e8; --ink-soft:#a6bcac; --paper:#0f1711; --panel:#18221a;
+    --line:#293a2e; --accent:#52c285; --accent-soft:#17301f; --accent-strong:#86dba9;
+    --good:#4cbf8a; --warn:#d99a3d; --crit:#e07070; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 80px;}
+  header.hero{background:linear-gradient(160deg,var(--accent-strong),var(--accent));color:#fff;padding:44px 20px 38px;}
+  header.hero .inner{max-width:880px;margin:0 auto;}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;}
+  h1{font-family:var(--display);font-size:clamp(28px,4vw,40px);font-weight:700;margin:.3em 0 .15em;text-wrap:balance;}
+  .client-line{font-size:17px;font-weight:500;opacity:.95;}
+  .tagline{font-style:italic;font-family:var(--display);font-size:16px;opacity:.9;margin-top:6px;}
+  section{padding:38px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  h2{font-family:var(--display);font-size:24px;font-weight:600;margin:0 0 14px;color:var(--accent-strong);}
+  h3{font-family:var(--body);font-size:15px;font-weight:700;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);}
+  p{margin:0 0 12px;max-width:68ch;}
+  ul,ol{margin:0 0 12px;padding-left:1.3em;}
+  li{margin-bottom:6px;max-width:64ch;}
+  .lede{font-size:17px;color:var(--ink-soft);}
+  .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+  .badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;font-size:13px;font-family:var(--mono);}
+
+  .screen{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden;margin:16px 0 8px;}
+  .screen-chrome{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--accent-soft);}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--line);}
+  .screen-title{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-left:6px;}
+  .screen-body{padding:18px;}
+  figcaption{font-size:13px;color:var(--ink-soft);margin:6px 0 24px;font-style:italic;}
+  .nav{display:flex;gap:18px;font-size:13px;font-weight:600;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;}
+  .nav span.active{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:10px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);}
+  th{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;color:var(--ink-soft);letter-spacing:.03em;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-family:var(--mono);}
+  .pill.crit{background:rgba(178,59,59,.12);color:var(--crit);}
+  .pill.good{background:rgba(31,122,77,.12);color:var(--good);}
+  .pill.warn{background:rgba(181,120,26,.12);color:var(--warn);}
+  .amt{font-family:var(--mono);text-align:right;}
+  .total-row td{font-weight:700;border-top:2px solid var(--line);}
+
+  .req-list{list-style:none;padding:0;margin:0;}
+  .req-list li{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--panel);}
+  .req-list .num{font-family:var(--mono);color:#fff;background:var(--accent);min-width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12.5px;flex-shrink:0;}
+  .story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+  .story-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px;font-size:14px;}
+  .story-card b{color:var(--accent-strong);}
+  .ac-list{list-style:none;padding:0;}
+  .ac-list li{padding-left:28px;position:relative;margin-bottom:10px;}
+  .ac-list li::before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:700;}
+  .callout{background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0;}
+  .callout h4{margin:0 0 8px;font-family:var(--body);font-size:14px;font-weight:700;color:var(--accent-strong);}
+  .callout p:last-child{margin-bottom:0;}
+  .outscope{background:rgba(178,59,59,.06);border:1px dashed var(--crit);border-radius:10px;padding:14px 16px;font-size:14px;}
+  .ai-tip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;font-size:14px;}
+  .ai-tip .lbl{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--accent);letter-spacing:.04em;display:block;margin-bottom:4px;}
+  footer{padding:30px 0 10px;font-size:12.5px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <div class="eyebrow">From Coding to AI Engineering — Client Engagement Brief · Team 5 of 5</div>
+    <h1>Personal Finance Management</h1>
+    <div class="client-line">Client: FinWise Digital</div>
+    <div class="tagline">Making expense records easier to understand through intelligent analysis</div>
+    <div class="badge-row">
+      <span class="badge">Consumer-facing feature</span>
+      <span class="badge">Grounded in real numbers</span>
+      <span class="badge">No invented financial facts</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <h2>1. Client background</h2>
+  <p class="lede">FinWise Digital's personal finance app lets users record day-to-day spending: add a transaction, view history, see basic totals. It works, but a long list of individual purchases doesn't tell a user much about the bigger picture.</p>
+  <p>Users don't easily notice that spending in one category has crept up, or that many small transactions quietly add up to a large total. FinWise wants to turn raw transaction history into a monthly overview with useful, plain-language observations.</p>
+</section>
+
+<section>
+  <h2>2. The existing application</h2>
+
+  <h3>Screen A — Transaction History (today)</h3>
+  <figure class="screen">
+    <div class="screen-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="screen-title">finwise.app / transactions</span></div>
+    <div class="screen-body">
+      <div class="nav"><span class="active">Transactions</span><span>Insights</span><span>Account</span></div>
+      <table>
+        <tr><th>Date</th><th>Description</th><th>Category</th><th class="amt">Amount</th></tr>
+        <tr><td>2 Nov</td><td>Swiggy order</td><td>Food</td><td class="amt">₹480</td></tr>
+        <tr><td>4 Nov</td><td>Uber ride</td><td><span class="pill warn">—</span></td><td class="amt">₹210</td></tr>
+        <tr><td>6 Nov</td><td>Electricity bill</td><td>Bills</td><td class="amt">₹1,850</td></tr>
+        <tr><td>9 Nov</td><td>Zomato order</td><td>Food</td><td class="amt">₹620</td></tr>
+        <tr><td>12 Nov</td><td>Amazon purchase</td><td><span class="pill warn">—</span></td><td class="amt">₹2,340</td></tr>
+        <tr><td>…</td><td>23 more transactions</td><td></td><td class="amt">…</td></tr>
+        <tr class="total-row"><td colspan="3">Total (November)</td><td class="amt">₹18,760</td></tr>
+      </table>
+    </div>
+  </figure>
+  <figcaption>Figure 1 — One flat, scrolling list, a single bottom-line total, and some transactions with no category at all. There is nowhere on this screen that answers "where did my money actually go this month?"</figcaption>
+
+  <h3>Screen B — The gap: no comparison view</h3>
+  <figure class="screen">
+    <div class="screen-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="screen-title">finwise.app / insights</span></div>
+    <div class="screen-body">
+      <div class="nav"><span>Transactions</span><span class="active">Insights</span><span>Account</span></div>
+      <p style="margin:30px 0;text-align:center;color:var(--ink-soft);font-family:var(--mono);font-size:13px;">— this tab exists in the nav bar, but currently shows nothing —</p>
+    </div>
+  </figure>
+  <figcaption>Figure 2 — The "Insights" tab is literally empty today. This is the screen your team is building.</figcaption>
+
+  <div class="callout">
+    <h4>What this means for your team</h4>
+    <p>You're filling in that empty Insights tab: group the month's transactions by category, total each category, compare against the previous month if two months of data are supplied, and generate a short AI summary — one that only ever states numbers that are actually on screen.</p>
+  </div>
+</section>
+
+<section>
+  <h2>3. The business problem</h2>
+  <p>Users can see individual transactions but can't easily see the pattern across a month, or notice a category creeping up over time. Manually grouping and comparing is tedious, so most users never do it — and the app's value as a "helper," not just a ledger, goes unrealized.</p>
+</section>
+
+<section>
+  <h2>4. Client change request</h2>
+  <p>Build a <b>Monthly Spending Insights</b> feature: organize transactions into categories, show a monthly breakdown, identify a notable spending change where the data supports it, and provide an AI-assisted explanation of the results.</p>
+</section>
+
+<section>
+  <h2>5. Functional requirements</h2>
+  <ul class="req-list">
+    <li><span class="num">1</span><div>Display the selected month's transactions and total spending using the supplied sample data.</div></li>
+    <li><span class="num">2</span><div>Assign transactions to a small set of predefined categories (Food, Travel, Shopping, Bills, Other) and let the user review or correct uncertain categorizations — like those two blank rows in Figure 1.</div></li>
+    <li><span class="num">3</span><div>Calculate category-wise totals and show a simple breakdown (table or chart).</div></li>
+    <li><span class="num">4</span><div>Where two months of data are available, identify a category with a noticeable increase or decrease and show the underlying totals used for the comparison.</div></li>
+    <li><span class="num">5</span><div>Generate a short AI-assisted summary of the spending pattern, grounded strictly in calculated values — it must never invent transactions, balances, income, or other financial facts.</div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>6. Example user stories</h2>
+  <div class="story-grid">
+    <div class="story-card"><b>As a user,</b> I want to see my monthly spending grouped by category, so that I can understand where my money is going.</div>
+    <div class="story-card"><b>As a user,</b> I want transactions categorized consistently, so that my monthly totals are meaningful.</div>
+    <div class="story-card"><b>As a user,</b> I want a plain-language explanation of notable spending changes, so that I can decide whether to review my habits.</div>
+  </div>
+</section>
+
+<section>
+  <h2>7. Acceptance criteria — how the client will judge the result</h2>
+  <ul class="ac-list">
+    <li>The application displays the selected month's transactions and calculates the overall total correctly.</li>
+    <li>Transactions are assigned to the supported categories, with a way to review or correct uncertain classifications.</li>
+    <li>Category totals add up to the displayed overall total for the included transactions.</li>
+    <li>If comparison data is supplied, the application identifies a spending change and displays the values behind the observation.</li>
+    <li>The AI summary agrees with the displayed calculations and avoids unsupported financial claims.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>8. What you actually need to bring to the demo</h2>
+  <div class="callout">
+    <h4>Working code is not the mandate — satisfying the ask is</h4>
+    <p>You're judged against the acceptance criteria above, not lines of code. Acceptable forms of proof include:</p>
+    <ul>
+      <li>A <b>working breakdown tool</b> — even a spreadsheet-driven script — that takes the sample transactions and outputs correct category totals.</li>
+      <li>A <b>hand-verified calculation sheet</b> alongside a mockup of the Insights screen, showing the category math is right even if the UI isn't fully wired up.</li>
+      <li>A <b>written AI summary sample</b> for your two sample months, with every sentence in it annotated against the actual category totals to prove nothing was invented.</li>
+    </ul>
+    <p>Whatever form it takes, the one thing the client will check personally is whether your category totals actually sum to the displayed overall total — get that arithmetic right above everything else.</p>
+  </div>
+</section>
+
+<section>
+  <h2>9. Suggested demonstration</h2>
+  <p>Choose a month from the sample dataset, show the transactions and category totals, and review one or two category assignments. If two months are available, compare them and highlight a change. Generate an AI-assisted summary and verify its statements against the displayed numbers live, in front of the client.</p>
+</section>
+
+<section>
+  <h2>10. Scope guidance — what NOT to build</h2>
+  <div class="outscope">
+    Focus on analysis of the supplied fictional transaction data. Do not build bank integrations, payment processing, investment advice, credit scoring, account aggregation, or a full financial planning product — none of that is in scope for today.
+  </div>
+</section>
+
+<section>
+  <h2>11. AI engineering tips for this brief</h2>
+  <div class="ai-tip"><span class="lbl">Categorizing uncertain transactions</span>Ask the AI to categorize a transaction description and also state its confidence; route low-confidence ones to the user for review instead of silently guessing "Other" for everything odd.</div>
+  <div class="ai-tip"><span class="lbl">Grounding the summary in arithmetic you already did</span>Do the category totals and the month-over-month comparison in your own code first, then pass only those computed numbers into the AI prompt — never ask the model to do the arithmetic itself, or it will occasionally get it wrong.</div>
+  <div class="ai-tip"><span class="lbl">Verifying, not trusting</span>Before you demo, read the generated summary sentence by sentence against your totals table. A summary that says "spending rose 12% in Food" when your table says 9% is exactly the kind of error the client explicitly told you to prevent.</div>
+</section>
+
+<footer>
+  From Coding to AI Engineering — Student Client Engagement Pack · Team 5 Brief · Personal Finance Management
+</footer>
+
+</div>
+</body>
+</html>

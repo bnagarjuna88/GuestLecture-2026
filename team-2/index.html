@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team 2 Brief — E-commerce Order Management</title>
+<meta name="claude:search" content="Client engagement brief for Team 2 of a one-day AI engineering workshop. Covers ShopSmart Retail's order management app, mockup screenshots of the existing checkout and order-history screens, the requested order-tracking and duplicate-protection enhancement, functional requirements, user stories, acceptance criteria and delivery expectations. Resembles a software consulting statement of work handed to a student team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#b2561f; --accent-soft:#faeee2; --accent-strong:#7a3912;
+    --ink:#241c16; --ink-soft:#6b5d51; --paper:#fbf9f6; --panel:#ffffff;
+    --line:#e7decf; --good:#1f7a4d; --warn:#b5781a; --crit:#b23b3b;
+    --display:'Fraunces',serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#f1ece6; --ink-soft:#c7b9ab; --paper:#1c140d; --panel:#261b12;
+      --line:#3a2b1d; --accent:#e08a4a; --accent-soft:#2e2014; --accent-strong:#f0ab73;
+      --good:#4cbf8a; --warn:#d99a3d; --crit:#e07070;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#f1ece6; --ink-soft:#c7b9ab; --paper:#1c140d; --panel:#261b12;
+    --line:#3a2b1d; --accent:#e08a4a; --accent-soft:#2e2014; --accent-strong:#f0ab73;
+    --good:#4cbf8a; --warn:#d99a3d; --crit:#e07070; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 80px;}
+  header.hero{background:linear-gradient(160deg,var(--accent-strong),var(--accent));color:#fff;padding:44px 20px 38px;}
+  header.hero .inner{max-width:880px;margin:0 auto;}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;}
+  h1{font-family:var(--display);font-size:clamp(28px,4vw,40px);font-weight:700;margin:.3em 0 .15em;text-wrap:balance;}
+  .client-line{font-size:17px;font-weight:500;opacity:.95;}
+  .tagline{font-style:italic;font-family:var(--display);font-size:16px;opacity:.9;margin-top:6px;}
+  section{padding:38px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  h2{font-family:var(--display);font-size:24px;font-weight:600;margin:0 0 14px;color:var(--accent-strong);}
+  h3{font-family:var(--body);font-size:15px;font-weight:700;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);}
+  p{margin:0 0 12px;max-width:68ch;}
+  ul,ol{margin:0 0 12px;padding-left:1.3em;}
+  li{margin-bottom:6px;max-width:64ch;}
+  .lede{font-size:17px;color:var(--ink-soft);}
+  .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+  .badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;font-size:13px;font-family:var(--mono);}
+
+  .screen{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden;margin:16px 0 8px;}
+  .screen-chrome{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--accent-soft);}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--line);}
+  .screen-title{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-left:6px;}
+  .screen-body{padding:18px;}
+  figcaption{font-size:13px;color:var(--ink-soft);margin:6px 0 24px;font-style:italic;}
+  .nav{display:flex;gap:18px;font-size:13px;font-weight:600;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;}
+  .nav span.active{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:10px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);}
+  th{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;color:var(--ink-soft);letter-spacing:.03em;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-family:var(--mono);}
+  .pill.crit{background:rgba(178,59,59,.12);color:var(--crit);}
+  .pill.good{background:rgba(31,122,77,.12);color:var(--good);}
+  .pill.warn{background:rgba(181,120,26,.12);color:var(--warn);}
+  .cart-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  .cart-row:last-child{border-bottom:none;font-weight:700;}
+  .cta-btn{background:var(--accent);color:#fff;border:none;border-radius:6px;padding:12px 22px;font-weight:700;font-size:14px;margin-top:14px;width:100%;text-align:center;}
+  .double-click-note{font-size:12px;color:var(--crit);font-family:var(--mono);margin-top:8px;}
+  .stage-track{display:flex;gap:4px;margin:4px 0 2px;}
+  .stage-track .stage{flex:1;text-align:center;font-size:11.5px;font-family:var(--mono);padding:8px 4px;background:var(--accent-soft);border-radius:6px;color:var(--ink-soft);}
+  .stage-track .stage.on{background:var(--accent);color:#fff;}
+
+  .req-list{list-style:none;padding:0;margin:0;}
+  .req-list li{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--panel);}
+  .req-list .num{font-family:var(--mono);color:#fff;background:var(--accent);min-width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12.5px;flex-shrink:0;}
+  .story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+  .story-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px;font-size:14px;}
+  .story-card b{color:var(--accent-strong);}
+  .ac-list{list-style:none;padding:0;}
+  .ac-list li{padding-left:28px;position:relative;margin-bottom:10px;}
+  .ac-list li::before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:700;}
+  .callout{background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0;}
+  .callout h4{margin:0 0 8px;font-family:var(--body);font-size:14px;font-weight:700;color:var(--accent-strong);}
+  .callout p:last-child{margin-bottom:0;}
+  .outscope{background:rgba(178,59,59,.06);border:1px dashed var(--crit);border-radius:10px;padding:14px 16px;font-size:14px;}
+  .ai-tip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;font-size:14px;}
+  .ai-tip .lbl{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--accent);letter-spacing:.04em;display:block;margin-bottom:4px;}
+  footer{padding:30px 0 10px;font-size:12.5px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <div class="eyebrow">From Coding to AI Engineering — Client Engagement Brief · Team 2 of 5</div>
+    <h1>E-commerce Order Management</h1>
+    <div class="client-line">Client: ShopSmart Retail</div>
+    <div class="tagline">Improving order tracking and reducing duplicate order submissions</div>
+    <div class="badge-row">
+      <span class="badge">Customer-facing feature</span>
+      <span class="badge">Idempotency / safe retry</span>
+      <span class="badge">AI status explainer</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <h2>1. Client background</h2>
+  <p class="lede">ShopSmart Retail runs an online shopping app: customers browse products, add items to a cart, and place orders. The app already supports product listings, a shopping cart, order creation and a basic order history.</p>
+  <p>As order volumes have grown, customer support has seen a rise in two complaints: customers aren't sure what their order status actually means, and some customers end up with two orders for one purchase.</p>
+</section>
+
+<section>
+  <h2>2. The existing application</h2>
+  <p>Here's what a customer sees today, end to end.</p>
+
+  <h3>Screen A — Checkout / Cart</h3>
+  <figure class="screen">
+    <div class="screen-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="screen-title">shopsmart.com / checkout</span></div>
+    <div class="screen-body">
+      <div class="nav"><span class="active">Your Cart</span><span>Order History</span><span>Account</span></div>
+      <div class="cart-row"><span>Wireless Earbuds (Qty 1)</span><span>₹2,499</span></div>
+      <div class="cart-row"><span>Laptop Sleeve 14"</span><span>₹899</span></div>
+      <div class="cart-row"><span>Total</span><span>₹3,398</span></div>
+      <button class="cta-btn">Place Order</button>
+      <div class="double-click-note">⚠ no loading state, no disable-on-click — a slow network response invites a second click</div>
+    </div>
+  </figure>
+  <figcaption>Figure 1 — The Place Order button does nothing to stop a second click while the first request is still in flight. This is the exact gap behind the duplicate-order complaints.</figcaption>
+
+  <h3>Screen B — Order History</h3>
+  <figure class="screen">
+    <div class="screen-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="screen-title">shopsmart.com / orders</span></div>
+    <div class="screen-body">
+      <div class="nav"><span>Your Cart</span><span class="active">Order History</span><span>Account</span></div>
+      <table>
+        <tr><th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr>
+        <tr><td>ORD-10234</td><td>5 Dec</td><td>2 items</td><td>₹3,398</td><td><span class="pill warn">Processing</span></td></tr>
+        <tr><td>ORD-10233</td><td>3 Dec</td><td>1 item</td><td>₹1,199</td><td><span class="pill good">Dispatched</span></td></tr>
+        <tr><td>ORD-10198</td><td>28 Nov</td><td>3 items</td><td>₹5,650</td><td><span class="pill good">Delivered</span></td></tr>
+      </table>
+    </div>
+  </figure>
+  <figcaption>Figure 2 — A bare status word and nothing else. "Processing" doesn't tell the customer whether that means today, tomorrow, or next week — which is exactly why support gets the call.</figcaption>
+
+  <div class="callout">
+    <h4>What this means for your team</h4>
+    <p>You're not rebuilding checkout or shipping. You're adding: (1) a guard around the Place Order action so a repeated click/submit can't create a second order for the same cart, and (2) an order-tracking view that turns the raw status into a clear stage indicator plus a plain-language AI explanation.</p>
+  </div>
+</section>
+
+<section>
+  <h2>3. The business problem</h2>
+  <p>Customers click Place Order more than once when the page is slow or they're unsure the first click registered — and in a poorly protected flow that creates two orders from one checkout attempt. Separately, status words like "Processing" or "Dispatched" don't explain what's actually happening, so support agents spend time answering questions the app itself should be able to answer.</p>
+</section>
+
+<section>
+  <h2>4. Client change request</h2>
+  <p>Let customers track an order through its main stages, handle duplicate submissions safely, and generate a short AI-assisted, plain-language explanation of the current order status.</p>
+</section>
+
+<section>
+  <h2>5. Functional requirements</h2>
+  <ul class="req-list">
+    <li><span class="num">1</span><div>Display an order's key details: order ID, items, order date and current status.</div></li>
+    <li><span class="num">2</span><div>Represent the order journey with a small, fixed set of stages — Placed, Processing, Dispatched, Delivered — using the supplied status data. Do not invent tracking events the data doesn't contain.</div></li>
+    <li><span class="num">3</span><div>Prevent repeated clicks or repeated submissions from creating multiple orders for the same checkout attempt. Show a clear confirmation or in-progress message instead.</div></li>
+    <li><span class="num">4</span><div>Generate a short, customer-friendly explanation of the current order status, using the order status and any supplied notes.</div></li>
+    <li><span class="num">5</span><div>Keep the explanation strictly informational — never let the AI invent a delivery date or claim the order has shipped when the data doesn't show that.</div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>6. Example user stories</h2>
+  <div class="story-grid">
+    <div class="story-card"><b>As a customer,</b> I want to see the current stage of my order, so that I know whether it's been placed, processed or dispatched.</div>
+    <div class="story-card"><b>As a customer,</b> I want the app to handle repeated clicks safely, so that I don't accidentally place the same order twice.</div>
+    <div class="story-card"><b>As a customer,</b> I want my order status explained in plain language, so that I understand what the status actually means.</div>
+  </div>
+</section>
+
+<section>
+  <h2>7. Acceptance criteria — how the client will judge the result</h2>
+  <ul class="ac-list">
+    <li>A customer can open an order and see its key details and current status.</li>
+    <li>The order journey clearly identifies the current stage using the supplied status.</li>
+    <li>Repeated submission of the same checkout attempt does not create a second order in the demonstration.</li>
+    <li>The AI explanation accurately reflects the status and supplied notes.</li>
+    <li>The team can demonstrate a normal order flow and a repeated-submit scenario.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>8. What you actually need to bring to the demo</h2>
+  <div class="callout">
+    <h4>Working code is not the mandate — satisfying the ask is</h4>
+    <p>You will be judged against the acceptance criteria above, not against lines of code. Acceptable forms of proof include:</p>
+    <ul>
+      <li>A <b>working prototype</b>, even an in-memory one, where you can actually click Place Order twice and show only one order resulted.</li>
+      <li>A <b>sequence diagram or pseudocode</b> of your duplicate-protection approach (e.g. disable-button + idempotency key + server-side check), walked through step by step against the double-click scenario, if you didn't have time to wire it up fully.</li>
+      <li>A <b>mockup of the tracking view</b> plus a written sample of 3 AI-generated status explanations for 3 different order statuses, with you explaining why each is grounded in the data and not invented.</li>
+    </ul>
+    <p>Whichever form you choose, be ready to walk the client through each acceptance criterion and show exactly how your solution satisfies it.</p>
+  </div>
+</section>
+
+<section>
+  <h2>9. Suggested demonstration</h2>
+  <p>Place a sample order, show the confirmation and order-tracking view, then attempt the same submission again to demonstrate duplicate protection. Open an existing order and show how AI converts its status into a clear customer-facing explanation.</p>
+</section>
+
+<section>
+  <h2>10. Scope guidance — what NOT to build</h2>
+  <div class="outscope">
+    Focus on the order lifecycle and one safe duplicate-submission approach in the supplied starter application. Do not build a full online store, a payment gateway, a warehouse system, courier integration, or real-time GPS tracking — none of that is in scope for today.
+  </div>
+</section>
+
+<section>
+  <h2>11. AI engineering tips for this brief</h2>
+  <div class="ai-tip"><span class="lbl">Exploring the duplicate-click problem</span>Ask the AI to list 2–3 standard ways to prevent duplicate form submissions (client-side disable, idempotency key, server-side dedup) and their trade-offs — then pick the one your team can actually implement in the time you have, rather than copying the first answer.</div>
+  <div class="ai-tip"><span class="lbl">Grounding the status explanation</span>Give the model only the order's status and notes, and explicitly instruct it not to mention shipping, delivery dates, or carriers unless that data is present. Test it on a "Placed" order — if it starts talking about delivery, the prompt needs tightening.</div>
+  <div class="ai-tip"><span class="lbl">Verifying, not trusting</span>Read every generated explanation back against the order record before you demo it. An explanation that reads well but contradicts the actual status is worse than no explanation at all.</div>
+</section>
+
+<footer>
+  From Coding to AI Engineering — Student Client Engagement Pack · Team 2 Brief · E-commerce Order Management
+</footer>
+
+</div>
+</body>
+</html>

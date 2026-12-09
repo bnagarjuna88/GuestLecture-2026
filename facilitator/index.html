@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facilitator Plan — From Coding to AI Engineering</title>
+<meta name="claude:search" content="Full-day facilitator plan for a six-hour 'From Coding to AI Engineering' workshop for BTech final-year students. Covers the hour-by-hour agenda across five teams, where interview-cracking, SDLC and corporate-readiness content is woven into the day, the evaluation rubric, logistics checklist, and links to the five team client-engagement briefs. Resembles a trainer's run-sheet or facilitator handbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#3a4a5c; --accent-soft:#eceff2; --accent-strong:#222d38;
+    --ink:#1b2027; --ink-soft:#5c6670; --paper:#f9f9f8; --panel:#ffffff;
+    --line:#e1e4e8; --good:#1f7a4d; --warn:#b5781a; --crit:#b23b3b; --spark:#a8651f;
+    --display:'Fraunces',serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#e9ebee; --ink-soft:#a7afb8; --paper:#14171b; --panel:#1b1f25;
+      --line:#2c323a; --accent:#8fa1b5; --accent-soft:#232a33; --accent-strong:#c3cfdc;
+      --good:#4cbf8a; --warn:#d99a3d; --crit:#e07070; --spark:#e0a15c;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#e9ebee; --ink-soft:#a7afb8; --paper:#14171b; --panel:#1b1f25;
+    --line:#2c323a; --accent:#8fa1b5; --accent-soft:#232a33; --accent-strong:#c3cfdc;
+    --good:#4cbf8a; --warn:#d99a3d; --crit:#e07070; --spark:#e0a15c; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px 90px;}
+  header.hero{background:linear-gradient(160deg,var(--accent-strong),var(--accent));color:#fff;padding:44px 20px 38px;}
+  header.hero .inner{max-width:920px;margin:0 auto;}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;}
+  h1{font-family:var(--display);font-size:clamp(28px,4vw,42px);font-weight:700;margin:.3em 0 .15em;text-wrap:balance;}
+  .tagline{font-style:italic;font-family:var(--display);font-size:16px;opacity:.9;margin-top:6px;}
+  .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+  .badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;font-size:13px;font-family:var(--mono);}
+
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+  nav.toc a{font-size:12.5px;font-family:var(--mono);color:var(--accent);text-decoration:none;background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px;}
+
+  section{padding:36px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  h2{font-family:var(--display);font-size:24px;font-weight:600;margin:0 0 6px;color:var(--accent-strong);}
+  .section-sub{color:var(--ink-soft);font-size:14.5px;margin:0 0 18px;}
+  h3{font-family:var(--body);font-size:14.5px;font-weight:700;margin:24px 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);}
+  p{margin:0 0 12px;max-width:72ch;}
+  ul,ol{margin:0 0 12px;padding-left:1.3em;}
+  li{margin-bottom:6px;max-width:68ch;}
+
+  /* agenda timeline */
+  .agenda{border-left:2px solid var(--line);margin-left:6px;padding-left:0;}
+  .block{position:relative;padding:14px 0 14px 26px;border-bottom:1px solid var(--line);}
+  .block:last-child{border-bottom:none;}
+  .block::before{content:"";position:absolute;left:-7px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--panel);border:2px solid var(--accent);}
+  .block.spark::before{background:var(--spark);border-color:var(--spark);}
+  .block-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+  .time{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:700;white-space:nowrap;}
+  .block-title{font-weight:700;font-size:15.5px;}
+  .block.spark .block-title{color:var(--spark);}
+  .block-desc{color:var(--ink-soft);font-size:14px;margin-top:4px;max-width:68ch;}
+  .interlude-tag{display:inline-block;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;background:rgba(168,101,31,.12);color:var(--spark);padding:2px 8px;border-radius:999px;margin-left:4px;}
+
+  .brief-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+  .brief-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);display:block;transition:border-color .15s;}
+  .brief-card:hover{border-color:var(--accent);}
+  .brief-card .num{font-family:var(--mono);font-size:11.5px;color:var(--accent);letter-spacing:.04em;}
+  .brief-card h4{margin:4px 0 4px;font-family:var(--display);font-size:18px;color:var(--accent-strong);}
+  .brief-card .client{font-size:12.5px;color:var(--ink-soft);margin-bottom:6px;}
+  .brief-card .ask{font-size:13px;color:var(--ink-soft);}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--ink-soft);letter-spacing:.03em;}
+  .weight{font-family:var(--mono);color:var(--accent-strong);font-weight:700;}
+
+  .callout{background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0;}
+  .callout h4{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--accent-strong);}
+  .callout p:last-child{margin-bottom:0;}
+  .spark-callout{background:rgba(168,101,31,.08);border:1px solid rgba(168,101,31,.3);border-radius:10px;padding:16px 18px;margin:14px 0;}
+  .spark-callout h4{margin:0 0 8px;font-size:13.5px;font-weight:700;color:var(--spark);font-family:var(--mono);text-transform:uppercase;letter-spacing:.03em;}
+
+  .check-list{list-style:none;padding:0;}
+  .check-list li{padding-left:26px;position:relative;margin-bottom:8px;}
+  .check-list li::before{content:"☐";position:absolute;left:0;color:var(--ink-soft);}
+
+  .qa-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin-bottom:10px;font-size:14px;}
+  .qa-card b{color:var(--accent-strong);display:block;margin-bottom:4px;}
+  footer{padding:30px 0 10px;font-size:12.5px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <div class="eyebrow">Facilitator Plan · Internal use</div>
+    <h1>From Coding to AI Engineering</h1>
+    <div class="tagline">Building the Future of Software Development — a six-hour client-engagement workshop</div>
+    <div class="badge-row">
+      <span class="badge">5 teams × 20 students</span>
+      <span class="badge">6 hours, one day</span>
+      <span class="badge">5 client briefs, one per team</span>
+      <span class="badge">BTech 3-2 semester</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <a href="#objectives">Objectives</a>
+  <a href="#briefs">The 5 briefs</a>
+  <a href="#agenda">Hour-by-hour agenda</a>
+  <a href="#interludes">Interview &amp; SDLC interludes</a>
+  <a href="#rubric">Evaluation rubric</a>
+  <a href="#logistics">Logistics checklist</a>
+  <a href="#facilitator-notes">Running the room</a>
+</nav>
+
+<section id="objectives">
+  <h2>What this day is actually for</h2>
+  <p class="section-sub">Read this before anything else — it's the filter for every call you make on the day.</p>
+  <p>Students are not building a product from a blank page. They are stepping into the role of a small engineering team handed a real client enhancement request against an application that already exists. The skill being taught is not "write code with AI" — it's <b>understand a business problem, scope a focused change, use AI responsibly to get there, and prove it actually meets the ask.</b></p>
+  <p>Because there's no pre-built starter codebase, each team's "existing application" is the mockup screenshots and workflow description in their brief, not a repo they can clone. That's deliberate: it mirrors the much more common real-world situation of inheriting a system you only partially have access to and must reason about from documentation, screens, and a client conversation.</p>
+  <div class="callout">
+    <h4>The one rule that changes everything else</h4>
+    <p>Hands-on working code is <b>not</b> the pass/fail bar today. Each brief says so explicitly, with named fallback deliverables (hand-worked calculations, annotated AI transcripts, mockups, diagrams). Judge every team's output against their brief's acceptance criteria, not against "did they ship a running app." A team that didn't write a line of code but can show, criterion by criterion, exactly how their design satisfies the client's ask has met the goal of the day.</p>
+  </div>
+</section>
+
+<section id="briefs">
+  <h2>The 5 client briefs</h2>
+  <p class="section-sub">One team per brief. Each is a self-contained document with client background, mockup screenshots of the existing app, the ask, requirements, user stories, acceptance criteria, scope guardrails and brief-specific AI tips. Hand each team only their own link.</p>
+  <div class="brief-grid">
+    <a class="brief-card" href="https://claude.ai/artifact/63iifkuaoivgximfgKEt6J" target="_blank" rel="noopener">
+      <div class="num">TEAM 1</div>
+      <h4>University Management System</h4>
+      <div class="client">Client: Northstar Institute of Technology</div>
+      <div class="ask">Academic progress monitoring view — attendance + marks + AI summary for faculty advisors.</div>
+    </a>
+    <a class="brief-card" href="https://claude.ai/artifact/Gpbh1SgzGb1JvaBVyFz7Sp" target="_blank" rel="noopener">
+      <div class="num">TEAM 2</div>
+      <h4>E-commerce Order Management</h4>
+      <div class="client">Client: ShopSmart Retail</div>
+      <div class="ask">Order tracking, safe duplicate-submission handling, AI status explainer.</div>
+    </a>
+    <a class="brief-card" href="https://claude.ai/artifact/JyJoEpxnbCtCgTMcmAEYms" target="_blank" rel="noopener">
+      <div class="num">TEAM 3</div>
+      <h4>Enterprise IT Helpdesk</h4>
+      <div class="client">Client: BluePeak Technology Services</div>
+      <div class="ask">AI-assisted ticket triage — category, priority, knowledge-base suggestion.</div>
+    </a>
+    <a class="brief-card" href="https://claude.ai/artifact/Hqy6edN9o9kkFFnkD7hs93" target="_blank" rel="noopener">
+      <div class="num">TEAM 4</div>
+      <h4>Recruitment Management System</h4>
+      <div class="client">Client: TalentBridge Consulting</div>
+      <div class="ask">Candidate–job matching view — skill gaps and suggested interview questions.</div>
+    </a>
+    <a class="brief-card" href="https://claude.ai/artifact/NA7EMrYCjiHB3nEmV2EaWs" target="_blank" rel="noopener">
+      <div class="num">TEAM 5</div>
+      <h4>Personal Finance Management</h4>
+      <div class="client">Client: FinWise Digital</div>
+      <div class="ask">Monthly spending insights — category breakdown, change detection, AI summary.</div>
+    </a>
+  </div>
+</section>
+
+<section id="agenda">
+  <h2>Hour-by-hour agenda</h2>
+  <p class="section-sub">Six hours, excluding a lunch break. Orange-dot blocks are the interview/SDLC/corporate-readiness interludes — see the next section for their content in full. Adjust timings ±10 minutes for room size; don't compress the demo block, it's where the actual assessment happens.</p>
+
+  <div class="agenda">
+    <div class="block">
+      <div class="block-head"><span class="time">0:00 – 0:20</span><span class="block-title">Kickoff &amp; framing</span></div>
+      <div class="block-desc">Welcome, why this workshop exists (coding → AI engineering), how the day is judged (acceptance criteria, not code volume), team assignment to the 5 briefs, hand out brief links.</div>
+    </div>
+    <div class="block spark">
+      <div class="block-head"><span class="time">0:20 – 0:35</span><span class="block-title">Interlude 1 — What is the SDLC, really</span><span class="interlude-tag">SDLC</span></div>
+      <div class="block-desc">15-minute grounding talk before teams touch their brief, so the next phase maps onto something they recognize as a real job function.</div>
+    </div>
+    <div class="block">
+      <div class="block-head"><span class="time">0:35 – 1:15</span><span class="block-title">Understand the client request</span></div>
+      <div class="block-desc">Teams read their brief end to end, restate the business problem in their own words, identify affected users, and write 3–4 functional requirements + 3 user stories + acceptance criteria (most of this is already drafted in the brief — teams should paraphrase it and confirm they understand <i>why</i>, not just copy it).</div>
+    </div>
+    <div class="block">
+      <div class="block-head"><span class="time">1:15 – 1:45</span><span class="block-title">Explore the existing application</span></div>
+      <div class="block-desc">Teams study their brief's mockup screenshots and workflow description, use AI to explain anything unfamiliar (data model, a UI pattern, a technical term), and verify that explanation before accepting it.</div>
+    </div>
+    <div class="block">
+      <div class="block-head"><span class="time">1:45 – 2:30</span><span class="block-title">Design the solution</span></div>
+      <div class="block-desc">Sketch the user flow, decide what the UI/data/logic components are, and — critically — decide <i>which deliverable form</i> they're aiming for today (working prototype vs. mockup + logic walkthrough vs. design + worked example). This decision should be made consciously and early, not drift by default at 5pm.</div>
+    </div>
+    <div class="block spark">
+      <div class="block-head"><span class="time">2:30 – 2:45</span><span class="block-title">Interlude 2 — Agile ceremonies &amp; where AI fits a real team</span><span class="interlude-tag">SDLC</span></div>
+      <div class="block-desc">Short talk timed right after design, while the parallel to sprint planning / a design review is freshest.</div>
+    </div>
+    <div class="block-head" style="padding:16px 0 0 26px;"><span class="time" style="color:var(--ink-soft);">— lunch break —</span></div>
+    <div class="block">
+      <div class="block-head"><span class="time">3:00 – 4:15</span><span class="block-title">Implement and integrate</span></div>
+      <div class="block-desc">The main build block. Teams use AI assistance to generate/improve code, build their mockup, or produce their worked examples — whatever form they chose. Facilitators circulate; this is where most 1:1 coaching time goes.</div>
+    </div>
+    <div class="block spark">
+      <div class="block-head"><span class="time">4:15 – 4:35</span><span class="block-title">Interlude 3 — Code review, testing &amp; what "done" means at a real company</span><span class="interlude-tag">SDLC</span></div>
+      <div class="block-desc">A natural break between building and testing — the ideas (PR review, QA sign-off, Definition of Done) land better once teams have just built something of their own to apply them to.</div>
+    </div>
+    <div class="block">
+      <div class="block-head"><span class="time">4:35 – 5:05</span><span class="block-title">Test and review</span></div>
+      <div class="block-desc">Each team runs at least 5 test scenarios against their own acceptance criteria: normal use, invalid/incomplete input, and one edge case. For AI-generated output specifically, teams must manually verify at least one generated summary/suggestion against the underlying data and document what they checked.</div>
+    </div>
+    <div class="block">
+      <div class="block-head"><span class="time">5:05 – 5:30</span><span class="block-title">Prepare the demonstration</span></div>
+      <div class="block-desc">Teams assemble their 5–7 minute presentation using the structure in each brief, and prep a one-page README/handover note (what changed, how to see it, AI tools used, known limitations).</div>
+    </div>
+    <div class="block spark">
+      <div class="block-head"><span class="time">5:30 – 5:45</span><span class="block-title">Interlude 4 — Cracking the interview, using today as your story</span><span class="interlude-tag">INTERVIEW</span></div>
+      <div class="block-desc">Placed right before the demos, so "explain what you built and how you verified it" is rehearsed as an interview answer, not just a class presentation.</div>
+    </div>
+    <div class="block">
+      <div class="block-head"><span class="time">5:45 – 6:00</span><span class="block-title">Demonstrations &amp; close</span></div>
+      <div class="block-desc">Each team presents in 5–7 minutes (tight — enforce it; use a visible timer). Facilitator scores live against the rubric below. Close with a 5-minute wrap: what AI engineering actually changed about the job, and where human judgment is still the whole point.</div>
+    </div>
+  </div>
+</section>
+
+<section id="interludes">
+  <h2>Interview &amp; SDLC interludes, in full</h2>
+  <p class="section-sub">Four short talks (~15 min each, ~60 minutes total) woven into natural breaks in the agenda above, rather than one long lecture block. Each is written to connect directly to the phase of work the team just finished or is about to start.</p>
+
+  <h3>Interlude 1 — What is the SDLC, really (0:20–0:35)</h3>
+  <ul>
+    <li>Walk the classic phases — requirements, design, implementation, testing, deployment, maintenance — but map each one directly to a block on today's agenda, so it's not abstract.</li>
+    <li>Name the two SDLC models they'll actually meet at a company: Waterfall (still common in regulated/enterprise back-office systems) and Agile/Scrum (sprints, standups, backlog) — and that today's workshop is a single compressed Agile sprint.</li>
+    <li>One key message: "the client brief you just got is what a Product Manager's requirements doc looks like in real life — vaguer than you'd like, with the real problem one layer under the stated request."</li>
+  </ul>
+
+  <h3>Interlude 2 — Agile ceremonies &amp; where AI fits a real team (2:30–2:45)</h3>
+  <ul>
+    <li>Quick tour: sprint planning, daily standup, sprint review/demo, retrospective — and point out today's agenda already mirrors all four (kickoff ≈ planning, demo ≈ sprint review, closing reflection ≈ retro).</li>
+    <li>User stories and acceptance criteria aren't workshop busywork — they're literally what a Jira/Azure DevOps ticket looks like; the format transfers directly.</li>
+    <li>Be honest about where AI coding assistants genuinely help on a real team today (boilerplate, test generation, explaining unfamiliar code, first-draft design docs) versus where a junior engineer is still expected to own the outcome (architecture decisions, verifying correctness, anything touching production data or security).</li>
+  </ul>
+
+  <h3>Interlude 3 — Code review, testing &amp; what "done" means at a real company (4:15–4:35)</h3>
+  <ul>
+    <li>What a pull request review actually checks for, beyond "does it run": correctness, readability, security, whether it matches the agreed requirement — not style nitpicks.</li>
+    <li>"Definition of Done" as a concept: a feature isn't done when it compiles, it's done when it's tested against acceptance criteria and someone else has looked at it — exactly what teams are about to do in the next block.</li>
+    <li>A specific, memorable rule for AI-assisted work: <b>never ship an AI-generated claim you haven't personally checked against the source data</b> — tie this straight back to every brief's "must not invent facts" requirement.</li>
+  </ul>
+
+  <h3>Interlude 4 — Cracking the interview, using today as your story (5:30–5:45)</h3>
+  <ul>
+    <li>The STAR method (Situation, Task, Action, Result) for behavioral questions — and that today's brief/problem/solution/demo is a ready-made STAR story they can reuse in a real interview.</li>
+    <li>What interviewers are actually listening for when they ask "tell me about a project": not the tech stack, but whether the candidate understood the problem before coding, and whether they can explain a decision's trade-off out loud.</li>
+    <li>A short, concrete list of common fresher interview questions to expect, and how today's work answers them directly:</li>
+  </ul>
+  <div class="qa-card"><b>"Walk me through a recent project."</b>Your brief → requirements → design choice → one thing you verified. Thirty seconds, not three minutes.</div>
+  <div class="qa-card"><b>"How do you know your AI-generated code was correct?"</b>Point to the specific verification step from the Test &amp; review block — this is the answer that separates "used AI" from "used AI responsibly."</div>
+  <div class="qa-card"><b>"What would you do differently with more time?"</b>Your scope-guidance "out of bounds" list and your reflection slide are literally this answer, pre-written.</div>
+  <div class="qa-card"><b>Basic SDLC/Agile questions ("What's a sprint?" "What's a PR?")</b>Covered in Interludes 1 and 2 — do a 60-second group recall right before this interlude ends, it sticks better than re-explaining.</div>
+</section>
+
+<section id="rubric">
+  <h2>Evaluation rubric</h2>
+  <p class="section-sub">Score each team out of 100 during the demo block. The weighting deliberately favors understanding and verification over raw implementation — matching the "satisfying the ask" principle, not "lines of code shipped."</p>
+  <table>
+    <tr><th>Dimension</th><th>Weight</th><th>What you're actually looking for</th></tr>
+    <tr><td>Problem understanding</td><td class="weight">15</td><td>Can the team state the real business problem in their own words, distinct from just re-reading the brief's bullet points?</td></tr>
+    <tr><td>Requirements &amp; acceptance criteria</td><td class="weight">15</td><td>Did they restate/confirm their 3–4 requirements, 3 user stories, and can they map their solution to each acceptance criterion one by one?</td></tr>
+    <tr><td>Solution fit &amp; design</td><td class="weight">20</td><td>Does the proposed solution actually solve the stated problem (not just "add a screen")? Is it proportional — no scope creep into the "do not build" list?</td></tr>
+    <tr><td>AI usage &amp; verification</td><td class="weight">20</td><td>Specific evidence of where AI was used, and specific evidence of what the team independently checked. A confident claim with no verification scores lower than a modest claim that was checked.</td></tr>
+    <tr><td>Testing evidence</td><td class="weight">15</td><td>At least 5 scenarios covering normal use, invalid/incomplete input, and one edge case — and the team can explain what each scenario was supposed to catch.</td></tr>
+    <tr><td>Demo &amp; communication</td><td class="weight">15</td><td>5–7 minutes, on time, clear narrative (problem → existing app → change → demo → AI engineering → reflection), honest about what's incomplete.</td></tr>
+  </table>
+  <div class="callout">
+    <h4>A reminder for judges, not just facilitators</h4>
+    <p>A team presenting a hand-verified calculation sheet and an annotated AI transcript, with every acceptance criterion addressed and a clear-eyed reflection, should outscore a team with a flashier but unverified "working" demo that silently fails two of its five acceptance criteria. Score the <i>argument</i>, not the polish.</p>
+  </div>
+</section>
+
+<section id="logistics">
+  <h2>Logistics checklist</h2>
+  <h3>Before the day</h3>
+  <ul class="check-list">
+    <li>5 facilitators/mentors assigned, one per team of ~20 — each should read their assigned brief in full beforehand, including its AI-tips section.</li>
+    <li>Confirm each student/team has access to at least one AI coding assistant (Claude, ChatGPT, Cursor, Copilot — whatever your institution has available) and a code editor or notebook environment.</li>
+    <li>Print or share the five brief links; decide whether sub-groups within a 20-person team split further (e.g. 4–5 groups of 4 students each attempting the same brief independently, then one unified team demo) or work as one large team.</li>
+    <li>Prepare a visible countdown timer for the agenda blocks and the 5–7 minute demo slots — enforce both.</li>
+    <li>Confirm projector/screen-share setup for 5 back-to-back demos at the end.</li>
+  </ul>
+  <h3>During the day</h3>
+  <ul class="check-list">
+    <li>Facilitators circulate during build/test blocks rather than sitting with one team — the goal is unblocking, not doing the work for them.</li>
+    <li>Watch for teams skipping the "explore existing application" step and jumping straight to code — redirect them back to the brief's mockups and workflow description.</li>
+    <li>Watch for teams treating "use AI" as "paste the brief into a chatbot and ship whatever comes back" — the AI-tips section in each brief exists specifically to push back on that.</li>
+  </ul>
+</section>
+
+<section id="facilitator-notes">
+  <h2>Running the room — a few judgment calls</h2>
+  <h3>If a team is clearly behind at the 4:15 mark</h3>
+  <p>Actively steer them toward one of the lighter-weight deliverable forms named in their brief (hand-worked example, annotated transcript, design walkthrough) rather than letting them keep chasing a working build they won't finish. A clear design argument beats a half-broken demo.</p>
+  <h3>If a team's AI output is confidently wrong</h3>
+  <p>Don't fix it for them — ask "how would you catch this before showing it to the client?" and let them discover the verification gap themselves. That's the actual lesson of the day.</p>
+  <h3>If two groups within one 20-person team diverge on approach</h3>
+  <p>That's fine and often good — let both reach their own design decision and present both briefly in the shared demo slot, framed as "we considered two approaches." It's a realistic team dynamic, not a problem to resolve for them.</p>
+</section>
+
+</div>
+
+<footer class="wrap">
+  Facilitator Plan · From Coding to AI Engineering — Student Client Engagement Pack · BTech 3-2 Semester Workshop
+</footer>
+
+</body>
+</html>

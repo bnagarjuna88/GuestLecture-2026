@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Coding to AI Engineering — Workshop Materials</title>
+<meta name="description" content="Workshop materials for 'From Coding to AI Engineering' — a one-day guest-lecture workshop for BTech students. Facilitator plan plus five client-engagement briefs, one per team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#3a4a5c; --accent-soft:#eceff2; --accent-strong:#222d38;
+    --ink:#1b2027; --ink-soft:#5c6670; --paper:#f9f9f8; --panel:#ffffff;
+    --line:#e1e4e8;
+    --display:'Fraunces',serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#e9ebee; --ink-soft:#a7afb8; --paper:#14171b; --panel:#1b1f25;
+      --line:#2c323a; --accent:#8fa1b5; --accent-soft:#232a33; --accent-strong:#c3cfdc;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#e9ebee; --ink-soft:#a7afb8; --paper:#14171b; --panel:#1b1f25;
+    --line:#2c323a; --accent:#8fa1b5; --accent-soft:#232a33; --accent-strong:#c3cfdc; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px 90px;}
+  header.hero{background:linear-gradient(160deg,var(--accent-strong),var(--accent));color:#fff;padding:52px 20px 44px;}
+  header.hero .inner{max-width:920px;margin:0 auto;}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;}
+  h1{font-family:var(--display);font-size:clamp(30px,4.5vw,44px);font-weight:700;margin:.3em 0 .15em;text-wrap:balance;}
+  .tagline{font-style:italic;font-family:var(--display);font-size:17px;opacity:.92;margin-top:6px;}
+
+  section{padding:40px 0;}
+  h2{font-family:var(--display);font-size:22px;font-weight:600;margin:0 0 6px;color:var(--accent-strong);}
+  .section-sub{color:var(--ink-soft);font-size:14px;margin:0 0 20px;max-width:68ch;}
+
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;text-decoration:none;color:var(--ink);display:block;transition:border-color .15s, transform .15s;}
+  .card:hover{border-color:var(--accent);transform:translateY(-1px);}
+  .card .tag{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);}
+  .card h3{margin:6px 0 4px;font-family:var(--display);font-size:19px;color:var(--accent-strong);}
+  .card .client{font-size:12.5px;color:var(--ink-soft);margin-bottom:8px;}
+  .card .ask{font-size:13.5px;color:var(--ink-soft);}
+
+  .facilitator-card{background:var(--accent-strong);color:#fff;border-radius:10px;padding:22px 24px;text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .facilitator-card:hover{opacity:.92;}
+  .facilitator-card .tag{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#aebbd0;}
+  .facilitator-card h3{margin:4px 0 4px;font-family:var(--display);font-size:20px;}
+  .facilitator-card p{margin:0;font-size:13.5px;color:#c7d0dd;max-width:50ch;}
+  .facilitator-card .arrow{font-size:22px;}
+
+  footer{padding:30px 0 10px;font-size:12.5px;color:var(--ink-soft);border-top:1px solid var(--line);margin-top:10px;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <div class="eyebrow">Guest Lecture Workshop · BTech 3-2 Semester</div>
+    <h1>From Coding to AI Engineering</h1>
+    <div class="tagline">Building the Future of Software Development — workshop materials</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <h2>Facilitator plan</h2>
+  <p class="section-sub">Full-day agenda, interview/SDLC interludes, evaluation rubric, and logistics checklist.</p>
+  <a class="facilitator-card" href="facilitator/">
+    <div>
+      <div class="tag">Run-sheet</div>
+      <h3>Facilitator Plan</h3>
+      <p>Hour-by-hour agenda, the four career/SDLC interludes, the scoring rubric, and a logistics checklist.</p>
+    </div>
+    <div class="arrow">→</div>
+  </a>
+</section>
+
+<section>
+  <h2>The 5 client briefs</h2>
+  <p class="section-sub">One team per brief. Each is self-contained: client background, mockup screenshots of the existing app, the ask, requirements, user stories, acceptance criteria, scope guardrails and brief-specific AI tips.</p>
+  <div class="card-grid">
+    <a class="card" href="team-1/">
+      <div class="tag">Team 1</div>
+      <h3>University Management System</h3>
+      <div class="client">Client: Northstar Institute of Technology</div>
+      <div class="ask">Academic progress monitoring — attendance + marks + AI summary for faculty advisors.</div>
+    </a>
+    <a class="card" href="team-2/">
+      <div class="tag">Team 2</div>
+      <h3>E-commerce Order Management</h3>
+      <div class="client">Client: ShopSmart Retail</div>
+      <div class="ask">Order tracking, safe duplicate-submission handling, AI status explainer.</div>
+    </a>
+    <a class="card" href="team-3/">
+      <div class="tag">Team 3</div>
+      <h3>Enterprise IT Helpdesk</h3>
+      <div class="client">Client: BluePeak Technology Services</div>
+      <div class="ask">AI-assisted ticket triage — category, priority, knowledge-base suggestion.</div>
+    </a>
+    <a class="card" href="team-4/">
+      <div class="tag">Team 4</div>
+      <h3>Recruitment Management System</h3>
+      <div class="client">Client: TalentBridge Consulting</div>
+      <div class="ask">Candidate–job matching view — skill gaps and suggested interview questions.</div>
+    </a>
+    <a class="card" href="team-5/">
+      <div class="tag">Team 5</div>
+      <h3>Personal Finance Management</h3>
+      <div class="client">Client: FinWise Digital</div>
+      <div class="ask">Monthly spending insights — category breakdown, change detection, AI summary.</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  From Coding to AI Engineering — Student Client Engagement Pack
+</footer>
+
+</div>
+</body>
+</html>

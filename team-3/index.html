@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team 3 Brief — Enterprise IT Helpdesk</title>
+<meta name="claude:search" content="Client engagement brief for Team 3 of a one-day AI engineering workshop. Covers BluePeak Technology Services' IT helpdesk ticketing app, mockup screenshots of the existing ticket-creation and knowledge-base screens, the requested AI-assisted triage enhancement, functional requirements, user stories, acceptance criteria and delivery expectations. Resembles a software consulting statement of work handed to a student team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#0f7a7a; --accent-soft:#e2f3f2; --accent-strong:#0a5555;
+    --ink:#182322; --ink-soft:#56655f; --paper:#f8faf9; --panel:#ffffff;
+    --line:#dde8e5; --good:#1f7a4d; --warn:#b5781a; --crit:#b23b3b;
+    --display:'Fraunces',serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#e7f0ee; --ink-soft:#a7bcb6; --paper:#0e1716; --panel:#172221;
+      --line:#283633; --accent:#3dbcbc; --accent-soft:#17302e; --accent-strong:#79d6d6;
+      --good:#4cbf8a; --warn:#d99a3d; --crit:#e07070;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#e7f0ee; --ink-soft:#a7bcb6; --paper:#0e1716; --panel:#172221;
+    --line:#283633; --accent:#3dbcbc; --accent-soft:#17302e; --accent-strong:#79d6d6;
+    --good:#4cbf8a; --warn:#d99a3d; --crit:#e07070; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 80px;}
+  header.hero{background:linear-gradient(160deg,var(--accent-strong),var(--accent));color:#fff;padding:44px 20px 38px;}
+  header.hero .inner{max-width:880px;margin:0 auto;}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;}
+  h1{font-family:var(--display);font-size:clamp(28px,4vw,40px);font-weight:700;margin:.3em 0 .15em;text-wrap:balance;}
+  .client-line{font-size:17px;font-weight:500;opacity:.95;}
+  .tagline{font-style:italic;font-family:var(--display);font-size:16px;opacity:.9;margin-top:6px;}
+  section{padding:38px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  h2{font-family:var(--display);font-size:24px;font-weight:600;margin:0 0 14px;color:var(--accent-strong);}
+  h3{font-family:var(--body);font-size:15px;font-weight:700;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);}
+  p{margin:0 0 12px;max-width:68ch;}
+  ul,ol{margin:0 0 12px;padding-left:1.3em;}
+  li{margin-bottom:6px;max-width:64ch;}
+  .lede{font-size:17px;color:var(--ink-soft);}
+  .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+  .badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;font-size:13px;font-family:var(--mono);}
+
+  .screen{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden;margin:16px 0 8px;}
+  .screen-chrome{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--accent-soft);}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--line);}
+  .screen-title{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-left:6px;}
+  .screen-body{padding:18px;}
+  figcaption{font-size:13px;color:var(--ink-soft);margin:6px 0 24px;font-style:italic;}
+  .nav{display:flex;gap:18px;font-size:13px;font-weight:600;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;}
+  .nav span.active{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:10px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);}
+  th{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;color:var(--ink-soft);letter-spacing:.03em;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-family:var(--mono);}
+  .pill.crit{background:rgba(178,59,59,.12);color:var(--crit);}
+  .pill.good{background:rgba(31,122,77,.12);color:var(--good);}
+  .pill.warn{background:rgba(181,120,26,.12);color:var(--warn);}
+  .ticket-form label{display:block;font-size:12px;font-family:var(--mono);color:var(--ink-soft);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.03em;}
+  .ticket-form textarea,.ticket-form select,.ticket-form input{width:100%;border:1px solid var(--line);border-radius:6px;padding:9px 10px;font-family:var(--body);font-size:13.5px;background:var(--paper);color:var(--ink);}
+  .ticket-form .hint{font-size:11.5px;color:var(--ink-soft);margin-top:4px;}
+  .kb-card{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:13.5px;background:var(--paper);}
+  .kb-card b{display:block;font-size:13.5px;}
+
+  .req-list{list-style:none;padding:0;margin:0;}
+  .req-list li{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--panel);}
+  .req-list .num{font-family:var(--mono);color:#fff;background:var(--accent);min-width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12.5px;flex-shrink:0;}
+  .story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+  .story-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px;font-size:14px;}
+  .story-card b{color:var(--accent-strong);}
+  .ac-list{list-style:none;padding:0;}
+  .ac-list li{padding-left:28px;position:relative;margin-bottom:10px;}
+  .ac-list li::before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:700;}
+  .callout{background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0;}
+  .callout h4{margin:0 0 8px;font-family:var(--body);font-size:14px;font-weight:700;color:var(--accent-strong);}
+  .callout p:last-child{margin-bottom:0;}
+  .outscope{background:rgba(178,59,59,.06);border:1px dashed var(--crit);border-radius:10px;padding:14px 16px;font-size:14px;}
+  .ai-tip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;font-size:14px;}
+  .ai-tip .lbl{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--accent);letter-spacing:.04em;display:block;margin-bottom:4px;}
+  footer{padding:30px 0 10px;font-size:12.5px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <div class="eyebrow">From Coding to AI Engineering — Client Engagement Brief · Team 3 of 5</div>
+    <h1>Enterprise IT Helpdesk</h1>
+    <div class="client-line">Client: BluePeak Technology Services</div>
+    <div class="tagline">Using AI to assist support teams with incoming service tickets</div>
+    <div class="badge-row">
+      <span class="badge">Agent-facing feature</span>
+      <span class="badge">Classification + search</span>
+      <span class="badge">Agent confirms, AI never decides</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <h2>1. Client background</h2>
+  <p class="lede">BluePeak Technology Services provides IT support to employees across several business units. Employees raise tickets for laptop, application, network, email and other workplace tech problems. Support agents work these in an existing IT Service Management (ITSM) application.</p>
+  <p>As ticket volume has grown, agents spend a noticeable share of their day just reading descriptions, deciding on a category, and hunting through the knowledge base for a relevant article — before they've even started actually fixing anything.</p>
+</section>
+
+<section>
+  <h2>2. The existing application</h2>
+
+  <h3>Screen A — New Ticket (as the employee submitted it)</h3>
+  <figure class="screen">
+    <div class="screen-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="screen-title">helpdesk.bluepeak.com / tickets / new</span></div>
+    <div class="screen-body">
+      <div class="nav"><span class="active">Ticket #4821</span><span>Knowledge Base</span><span>My Queue</span></div>
+      <div class="ticket-form">
+        <label>Requester</label>
+        <input value="S. Mehta — Finance" disabled>
+        <label>Description (as typed by the employee)</label>
+        <textarea rows="3" disabled>"I cannot connect since this morning, tried restarting twice, really need this fixed before the 3pm call"</textarea>
+        <div class="hint">↑ this is all the agent has to go on. No category, no priority, nothing pre-filled.</div>
+        <label>Category <span class="pill warn">— not set —</span></label>
+        <select disabled><option>Select: Hardware / Software / Network</option></select>
+        <label>Priority <span class="pill warn">— not set —</span></label>
+        <select disabled><option>Select: Low / Medium / High</option></select>
+      </div>
+    </div>
+  </figure>
+  <figcaption>Figure 1 — "I cannot connect" could mean Wi-Fi, VPN, or a specific application failing to reach the server. The agent has to guess, then open the knowledge base and search manually.</figcaption>
+
+  <h3>Screen B — Knowledge Base search (today)</h3>
+  <figure class="screen">
+    <div class="screen-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="screen-title">helpdesk.bluepeak.com / kb</span></div>
+    <div class="screen-body">
+      <div class="nav"><span>Ticket #4821</span><span class="active">Knowledge Base</span><span>My Queue</span></div>
+      <div class="kb-card"><b>KB-014 — VPN client fails to authenticate after password reset</b>Applies to: Network / Remote Access</div>
+      <div class="kb-card"><b>KB-021 — Outlook stuck "disconnected" after Windows update</b>Applies to: Software / Email</div>
+      <div class="kb-card"><b>KB-009 — Wi-Fi drops on 5th floor conference rooms</b>Applies to: Network / Wi-Fi</div>
+      <div class="hint">↑ the agent has to free-text search this list and guess the right keywords — there's no link from the ticket description to an article.</div>
+    </div>
+  </figure>
+  <figcaption>Figure 2 — The knowledge base exists and is useful, but nothing connects a ticket's description to the matching article automatically.</figcaption>
+
+  <div class="callout">
+    <h4>What this means for your team</h4>
+    <p>You're adding an AI triage step that runs the moment a ticket like #4821 is opened: it reads the free-text description and proposes a category, a priority, and a matching KB article — all shown as suggestions the agent reviews, not as values silently saved to the ticket.</p>
+  </div>
+</section>
+
+<section>
+  <h2>3. The business problem</h2>
+  <p>Ticket descriptions are written in employees' own words and are often incomplete or ambiguous. Agents must interpret them, choose a category and priority, and search for a relevant article — and inconsistent classification sends tickets to the wrong queue, delaying resolution. BluePeak wants AI to assist the initial analysis while the agent stays responsible for confirming the result.</p>
+</section>
+
+<section>
+  <h2>4. Client change request</h2>
+  <p>Add an AI-assisted ticket triage capability: when a ticket is submitted or opened, suggest a category, a priority, and one or more relevant knowledge-base articles for the agent to review.</p>
+</section>
+
+<section>
+  <h2>5. Functional requirements</h2>
+  <ul class="req-list">
+    <li><span class="num">1</span><div>Suggest one category from the supplied list — Hardware, Software, or Network — based on the ticket description.</div></li>
+    <li><span class="num">2</span><div>Suggest a priority (Low / Medium / High) based on the description and the simple priority guidance the facilitator provides.</div></li>
+    <li><span class="num">3</span><div>Compare the ticket description with the supplied knowledge-base entries and suggest a relevant article when a reasonable match exists.</div></li>
+    <li><span class="num">4</span><div>Show AI suggestions separately from the saved ticket values, so the agent can review and confirm or change them — never silently auto-fill the record.</div></li>
+    <li><span class="num">5</span><div>If the description is too vague or no suitable article exists, say so plainly ("needs more information" / "manual review required") instead of guessing with false confidence.</div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>6. Example user stories</h2>
+  <div class="story-grid">
+    <div class="story-card"><b>As a support agent,</b> I want a suggested ticket category, so that I can route the issue to the right queue more quickly.</div>
+    <div class="story-card"><b>As a support agent,</b> I want a suggested priority, so that urgent issues get reviewed promptly.</div>
+    <div class="story-card"><b>As a support agent,</b> I want relevant knowledge-base articles suggested, so that I can start troubleshooting without searching manually.</div>
+  </div>
+</section>
+
+<section>
+  <h2>7. Acceptance criteria — how the client will judge the result</h2>
+  <ul class="ac-list">
+    <li>The team can submit or select a ticket and obtain a category suggestion from the allowed categories.</li>
+    <li>The system provides a priority suggestion and a brief reason an agent can review.</li>
+    <li>At least one relevant KB article is suggested for a suitable sample ticket, where the supplied data supports it.</li>
+    <li>The agent can confirm or change the suggested values — AI never silently makes the final decision.</li>
+    <li>The team can demonstrate clear, specific, and ambiguous ticket descriptions, explaining how the system handles uncertainty in each case.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>8. What you actually need to bring to the demo</h2>
+  <div class="callout">
+    <h4>Working code is not the mandate — satisfying the ask is</h4>
+    <p>You're judged against the acceptance criteria above, not lines of code. Acceptable proof includes:</p>
+    <ul>
+      <li>A <b>working triage flow</b> — even a simple script or notebook — that takes a ticket description and prints a category, priority and KB suggestion.</li>
+      <li>A <b>prompt + worked transcript</b>: your actual AI prompt, run against the clear, the software, and the ambiguous sample tickets, with the three outputs shown and annotated for correctness.</li>
+      <li>A <b>mockup of the agent's review screen</b> showing suggestions next to the editable ticket fields, plus a written explanation of what happens when the description is too vague.</li>
+    </ul>
+    <p>Whichever form you choose, walk the client through the clear case, the ambiguous case, and the "agent overrides the AI" case — those three together are what the client is actually evaluating.</p>
+  </div>
+</section>
+
+<section>
+  <h2>9. Suggested demonstration</h2>
+  <p>Run three sample tickets through the triage flow: a clear network issue, a software problem, and an ambiguous description. Show the suggested category, priority and KB article for each, then demonstrate an agent reviewing or correcting a suggestion.</p>
+</section>
+
+<section>
+  <h2>10. Scope guidance — what NOT to build</h2>
+  <div class="outscope">
+    Focus on AI-assisted triage for a small set of categories and sample articles. Do not build a full ITSM platform, a chatbot, an employee directory, an automated escalation engine, or integration with enterprise monitoring tools — none of that is in scope for today.
+  </div>
+</section>
+
+<section>
+  <h2>11. AI engineering tips for this brief</h2>
+  <div class="ai-tip"><span class="lbl">Constraining the category output</span>Force the model to answer with exactly one of the three allowed category labels (e.g. via a strict instruction or a schema), not free text — otherwise you'll get "Connectivity Issue" when you needed "Network", and your UI won't know what to do with it.</div>
+  <div class="ai-tip"><span class="lbl">Matching to the knowledge base</span>Try both a keyword-overlap approach and an AI-similarity approach for matching tickets to KB articles, and compare which one gives better results on your sample tickets before committing to one.</div>
+  <div class="ai-tip"><span class="lbl">Handling "I don't know" honestly</span>Explicitly test an ambiguous ticket like "it's not working" — if your system confidently picks a category anyway instead of flagging low confidence, that's the exact failure mode the client asked you to avoid.</div>
+</section>
+
+<footer>
+  From Coding to AI Engineering — Student Client Engagement Pack · Team 3 Brief · Enterprise IT Helpdesk
+</footer>
+
+</div>
+</body>
+</html>
